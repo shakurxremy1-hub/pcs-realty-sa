@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shakur Remy · PCS &amp; Relocation Real Estate · San Antonio</title>
+<meta name="description" content="Active-duty Airman and licensed Texas real estate agent. PCS moves to and from San Antonio and JBSA — buy, sell, or rent it out, run by someone who has done the move." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#1c1a17;
+    --ink-soft:#3b372f;
+    --bone:#f4efe6;
+    --bone-2:#ece4d6;
+    --sand:#ddd1bd;
+    --brass:#9a7b3f;
+    --brass-lite:#c8a765;
+    --line:rgba(28,26,23,.14);
+    --maxw:1140px;
+    --ff-serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --ff-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bone);
+    color:var(--ink);
+    font-family:var(--ff-sans);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:var(--ff-serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+  a{color:inherit}
+  ::selection{background:var(--brass);color:var(--bone)}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(20px,5vw,54px);
+    mix-blend-mode:difference;color:#fff;
+  }
+  .brand{font-family:var(--ff-serif);font-size:19px;letter-spacing:.02em}
+  .brand small{display:block;font-family:var(--ff-sans);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.8;margin-top:2px}
+  .topbar .cta{
+    font-family:var(--ff-sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    text-decoration:none;border:1px solid rgba(255,255,255,.55);
+    padding:10px 18px;border-radius:2px;transition:background .25s,color .25s;
+  }
+  .topbar .cta:hover{background:#fff;color:#000}
+  @media(max-width:640px){.topbar .cta{display:none}}
+
+  /* ---------- scroll-driven hero ---------- */
+  #hero-driver{height:640vh;position:relative}
+  #hero{position:sticky;top:0;width:100%;height:100vh;overflow:hidden;background:#14120f}
+  #hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 80% at 50% 12%,rgba(20,18,15,0) 30%,rgba(20,18,15,.55) 78%,rgba(20,18,15,.9) 100%)}
+
+  #hero-text{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:0 24px}
+  .hero-state{
+    position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) translateY(28px);
+    width:min(920px,92vw);text-align:center;color:var(--bone);
+    opacity:0;filter:blur(6px);transition:opacity .5s ease,filter .5s ease,transform .5s ease;
+    will-change:opacity,transform,filter;
+  }
+  .hero-state.is-active{opacity:1;filter:blur(0);transform:translate(-50%,-50%) translateY(0)}
+  .hero-state .kicker{
+    font-family:var(--ff-sans);font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--brass-lite);margin-bottom:22px;
+  }
+  .hero-state h1{font-size:clamp(2.3rem,6.4vw,4.6rem);color:#fff}
+  .hero-state h1 em{font-style:italic;color:var(--brass-lite)}
+  .hero-state p{
+    font-family:var(--ff-sans);font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.7;
+    max-width:620px;margin:22px auto 0;color:rgba(244,239,230,.82);
+  }
+  .hero-state .btn{margin-top:34px}
+
+  #scroll-indicator{
+    position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:3;
+    font-family:var(--ff-sans);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;
+    color:rgba(244,239,230,.6);display:flex;flex-direction:column;align-items:center;gap:10px;
+    transition:opacity .4s;
+  }
+  #scroll-indicator .rule{width:1px;height:46px;background:linear-gradient(rgba(244,239,230,.6),transparent);animation:drop 2s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  #chapter-dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
+  #chapter-dots .cdot{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.5);cursor:pointer;transition:background .25s,transform .25s;mix-blend-mode:difference}
+  #chapter-dots .cdot.active{background:#fff;transform:scale(1.35)}
+  body.past-hero #chapter-dots{opacity:0;pointer-events:none;transition:opacity .4s}
+
+  /* ---------- shared ---------- */
+  .btn{
+    display:inline-block;font-family:var(--ff-sans);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+    text-decoration:none;padding:15px 30px;border-radius:2px;background:var(--brass);color:#fff;
+    border:1px solid var(--brass);transition:background .25s,transform .2s;
+  }
+  .btn:hover{background:#87692f;transform:translateY(-2px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost.on-dark{color:var(--bone);border-color:rgba(255,255,255,.4)}
+  .btn.ghost:hover{background:rgba(28,26,23,.06);transform:translateY(-2px)}
+
+  section{position:relative}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(80px,12vw,150px) clamp(20px,5vw,54px)}
+  .eyebrow{font-family:var(--ff-sans);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);margin-bottom:20px}
+  .lead{font-family:var(--ff-serif);font-size:clamp(1.8rem,4vw,2.9rem);max-width:20ch;margin-bottom:8px}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* problem band */
+  .band-dark{background:var(--ink);color:var(--bone)}
+  .band-dark .eyebrow{color:var(--brass-lite)}
+  .band-dark p.big{font-family:var(--ff-serif);font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.32;max-width:24ch}
+  .band-dark .sub{color:rgba(244,239,230,.7);margin-top:26px;max-width:52ch}
+
+  /* bases strip */
+  .bases{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:54px}
+  .bases div{background:var(--bone);padding:34px 26px}
+  .bases h3{font-size:1.35rem;margin-bottom:8px}
+  .bases p{font-size:14.5px;color:var(--ink-soft)}
+  @media(max-width:760px){.bases{grid-template-columns:1fr}}
+
+  /* three paths */
+  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+  .card{border:1px solid var(--line);border-radius:3px;padding:38px 30px;background:var(--bone-2);transition:transform .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -28px rgba(28,26,23,.4)}
+  .card .n{font-family:var(--ff-serif);font-size:1rem;color:var(--brass);letter-spacing:.1em}
+  .card h3{font-size:1.5rem;margin:14px 0 12px}
+  .card p{font-size:15px;color:var(--ink-soft)}
+  @media(max-width:860px){.paths{grid-template-columns:1fr}}
+
+  /* process */
+  .steps{margin-top:56px;border-top:1px solid var(--line)}
+  .step{display:grid;grid-template-columns:90px 1fr;gap:30px;padding:34px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .step .num{font-family:var(--ff-serif);font-size:2.4rem;color:var(--sand)}
+  .step h3{font-size:1.4rem;margin-bottom:8px}
+  .step p{font-size:15px;color:var(--ink-soft);max-width:60ch}
+  @media(max-width:640px){.step{grid-template-columns:1fr;gap:8px}.step .num{font-size:1.6rem}}
+
+  /* why me */
+  .why{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+  .why ul{list-style:none;margin-top:28px}
+  .why li{padding:18px 0;border-bottom:1px solid var(--line);font-size:15.5px;display:flex;gap:14px}
+  .why li::before{content:"";flex:0 0 7px;height:7px;margin-top:9px;background:var(--brass);border-radius:50%}
+  .why .plaque{background:var(--ink);color:var(--bone);border-radius:3px;padding:36px 32px}
+  .why .plaque h3{color:#fff;font-size:1.4rem;margin-bottom:18px}
+  .why .plaque dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-family:var(--ff-sans);font-size:13.5px}
+  .why .plaque dt{color:var(--brass-lite);letter-spacing:.06em}
+  .why .plaque dd{color:rgba(244,239,230,.85)}
+  @media(max-width:860px){.why{grid-template-columns:1fr;gap:38px}}
+
+  /* resources */
+  .band-sand{background:var(--sand)}
+  .guides{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+  .guide{background:var(--bone);border:1px solid var(--line);border-radius:3px;padding:32px 28px}
+  .guide h3{font-size:1.3rem;margin-bottom:8px}
+  .guide p{font-size:14px;color:var(--ink-soft);margin-bottom:20px}
+  form.capture{display:flex;gap:10px;margin-top:40px;max-width:520px;flex-wrap:wrap}
+  form.capture input{flex:1;min-width:200px;padding:15px 16px;border:1px solid var(--ink-soft);background:var(--bone);font-family:var(--ff-sans);font-size:15px;border-radius:2px}
+  form.capture button{border:0;cursor:pointer}
+  .capture-note{font-size:12.5px;color:var(--ink-soft);margin-top:12px}
+  @media(max-width:760px){.guides{grid-template-columns:1fr}}
+
+  /* CTA */
+  .cta-band{background:var(--ink);color:var(--bone);text-align:center}
+  .cta-band h2{font-size:clamp(2rem,5vw,3.4rem);color:#fff;max-width:16ch;margin:0 auto}
+  .cta-band .row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:38px}
+  .cta-band .direct{margin-top:26px;font-family:var(--ff-sans);font-size:14px;letter-spacing:.04em;color:rgba(244,239,230,.72)}
+  .cta-band .direct a{color:var(--brass-lite);text-decoration:none}
+
+  /* footer / compliance */
+  footer{background:#14120f;color:rgba(244,239,230,.6);font-family:var(--ff-sans);font-size:12.5px;line-height:1.8}
+  footer .wrap{padding-top:56px;padding-bottom:56px}
+  footer .frow{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  footer strong{color:var(--bone);font-weight:600;font-family:var(--ff-serif);font-size:15px;letter-spacing:.02em}
+  footer a{color:var(--brass-lite)}
+  footer .legal{margin-top:30px;padding-top:22px;border-top:1px solid rgba(244,239,230,.13);max-width:80ch}
+  .eho{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:rgba(244,239,230,.55)}
+  .eho svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4}
+
+  @media(prefers-reduced-motion:reduce){
+    .hero-state{transition:opacity .3s}
+    #scroll-indicator .rule{animation:none}
+    .reveal{transition:opacity .4s}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">Shakur&nbsp;Remy<small>Relive Realty · San Antonio</small></div>
+  <a class="cta" href="https://agent.reliverealty.com/shakur">Start your move</a>
+</div>
+
+<!-- ============ SCROLL-DRIVEN HERO ============ -->
+<div id="hero-driver">
+  <div id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div id="hero-text">
+
+      <div class="hero-state is-active" data-ch="0">
+        <div class="kicker">San Antonio · JBSA · Texas License 844622-SA</div>
+        <h1>PCS orders to <em>San Antonio?</em></h1>
+        <p>I'm an active-duty Airman and a licensed Texas real estate agent. I run the move you don't have time to run yourself.</p>
+      </div>
+
+      <div class="hero-state" data-ch="1">
+        <div class="kicker">The timeline</div>
+        <h1>The clock starts the day the <em>orders drop.</em></h1>
+        <p>Report-no-later-than dates, a few days of house-hunting leave, and often an offer made before you've stood in the house. That's a normal Tuesday for a military move. It shouldn't be improvised.</p>
+      </div>
+
+      <div class="hero-state" data-ch="2">
+        <div class="kicker">The ground</div>
+        <h1>I already know <em>the bases.</em></h1>
+        <p>Lackland, Randolph, Fort Sam Houston — gate commutes, which school zones track with which neighborhoods, and what your BAH actually clears once taxes and HOA are real.</p>
+      </div>
+
+      <div class="hero-state" data-ch="3">
+        <div class="kicker">The options</div>
+        <h1>Buy it, sell it, or <em>rent it out.</em></h1>
+        <p>Inbound to San Antonio, outbound to your next duty station, or keeping the house and turning it into a rental. Three different plays — I run whichever one fits your orders.</p>
+      </div>
+
+      <div class="hero-state" data-ch="4">
+        <div class="kicker">The team</div>
+        <h1>A vetted team, not <em>referral roulette.</em></h1>
+        <p>A VA-fluent lender, an inspector who answers the phone, a property manager who sends the rent on time. People I'd use for my own move.</p>
+      </div>
+
+      <div class="hero-state" data-ch="5">
+        <div class="kicker">Next step</div>
+        <h1>Let's map <em>your move.</em></h1>
+        <p>A 20-minute call. Bring your timeline and your questions — you'll leave with a plan.</p>
+        <a class="btn" href="https://agent.reliverealty.com/shakur">Book a relocation call</a>
+      </div>
+
+    </div>
+    <div id="scroll-indicator"><span>Scroll</span><span class="rule"></span></div>
+  </div>
+</div>
+
+<div id="chapter-dots">
+  <div class="cdot active" data-ch="0"></div>
+  <div class="cdot" data-ch="1"></div>
+  <div class="cdot" data-ch="2"></div>
+  <div class="cdot" data-ch="3"></div>
+  <div class="cdot" data-ch="4"></div>
+  <div class="cdot" data-ch="5"></div>
+</div>
+
+<!-- ============ PROBLEM ============ -->
+<section class="band-dark">
+  <div class="wrap reveal">
+    <div class="eyebrow">Why this niche</div>
+    <p class="big">Most agents treat a PCS like any other sale. It isn't. The deadline is fixed, the buyer is often 1,200 miles away, and the paperwork has to survive a VA underwriter.</p>
+    <p class="sub">I've done the move. I know what it's like to sign closing documents from a different time zone and trust that someone on the ground has it handled. That's the job I'm offering to do for you.</p>
+  </div>
+</section>
+
+<!-- ============ BASES ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">The San Antonio ground game</div>
+    <h2 class="lead reveal">Three installations, three different housing decisions.</h2>
+    <div class="bases reveal">
+      <div><h3>JBSA-Lackland</h3><p>Southwest side and the 1604 loop. Training pipeline turnover keeps rentals liquid — a factor if you're buying to hold.</p></div>
+      <div><h3>JBSA-Randolph</h3><p>Northeast — Schertz, Cibolo, Universal City. Strong school districts, newer construction, a real commute to weigh.</p></div>
+      <div><h3>JBSA-Fort Sam Houston</h3><p>Inside the city. Alamo Heights, Terrell Hills, and the medical center corridor. Tighter inventory, higher price per foot.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THREE PATHS ============ -->
+<section class="band-sand">
+  <div class="wrap">
+    <div class="eyebrow reveal">What I handle</div>
+    <h2 class="lead reveal">Pick the play that matches your orders.</h2>
+    <div class="paths">
+      <div class="card reveal"><div class="n">01</div><h3>Buying in</h3><p>Search built around your report date, virtual tours you can trust, offer strategy for a market you can't walk, and closing coordinated around leave and travel.</p></div>
+      <div class="card reveal"><div class="n">02</div><h3>Selling out</h3><p>Pricing and prep on a schedule that ends before your RNLTD, staging and photography handled, showings managed while you're already at the next station.</p></div>
+      <div class="card reveal"><div class="n">03</div><h3>Keep &amp; rent</h3><p>Run the numbers on holding the house as a rental, place a qualified tenant, and hand off to a property manager who reports to you, not the other way around.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">How it works</div>
+    <h2 class="lead reveal">From orders to keys, in five moves.</h2>
+    <div class="steps reveal">
+      <div class="step"><div class="num">01</div><div><h3>Orders &amp; strategy call</h3><p>You send me the timeline and the station. We decide buy, sell, or rent — and back-plan every date from your report-no-later-than.</p></div></div>
+      <div class="step"><div class="num">02</div><div><h3>Financing lined up</h3><p>Introduction to a VA-fluent lender, pre-approval in hand, and a clear number for what your BAH actually supports after taxes and HOA.</p></div></div>
+      <div class="step"><div class="num">03</div><div><h3>Search or prep</h3><p>Curated listings and honest video walkthroughs, or a prep-and-price plan for the house you're leaving. No filler tours, no busywork.</p></div></div>
+      <div class="step"><div class="num">04</div><div><h3>Offer or list</h3><p>Offer written to compete without overpaying, or your home on the market with photography and showings fully managed.</p></div></div>
+      <div class="step"><div class="num">05</div><div><h3>Close &amp; hand off</h3><p>Remote closing coordinated around travel. If you kept the house, the tenant is placed and the property manager is briefed before you leave.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY ME ============ -->
+<section class="band-sand">
+  <div class="wrap">
+    <div class="eyebrow reveal">Straight answer</div>
+    <div class="why reveal">
+      <div>
+        <h2 class="lead">Why work with me</h2>
+        <ul>
+          <li>Active-duty Air Force. I live the PCS cycle — I'm not learning it from a course.</li>
+          <li>Licensed Texas real estate agent under Relive Realty, San Antonio (License #844622-SA).</li>
+          <li>Based here. I can be at the house, the inspection, or the closing table for you.</li>
+          <li>Newly focused on this niche — which means you get my full attention and a direct line, not a form.</li>
+          <li>No pressure and no spin. If buying is the wrong move for your orders, I'll tell you.</li>
+        </ul>
+      </div>
+      <div class="plaque">
+        <h3>The details</h3>
+        <dl>
+          <dt>Agent</dt><dd>Shakur X. Remy, Real Estate Agent</dd>
+          <dt>Brokerage</dt><dd>Relive Realty</dd>
+          <dt>License</dt><dd>#844622-SA (Texas)</dd>
+          <dt>Market</dt><dd>San Antonio metro &amp; JBSA</dd>
+          <dt>Direct</dt><dd>646-688-3442 · sremy@reliverealty.com</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESOURCES ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">Free, no strings</div>
+    <h2 class="lead reveal">PCS resources built for a military move.</h2>
+    <div class="guides reveal">
+      <div class="guide"><h3>The VA Loan Guide</h3><p>How the VA loan actually works for a PCS purchase — entitlement, the funding fee, appraisal timelines, and the mistakes that blow up a closing.</p><a class="btn ghost" href="#get">Get the guide</a></div>
+      <div class="guide"><h3>The PCS Move Planner</h3><p>A week-by-week checklist from the day orders drop to the day you get keys — house-hunting leave, HHG shipment, and every real-estate decision in order.</p><a class="btn ghost" href="#get">Get the planner</a></div>
+    </div>
+    <form class="capture" id="get" onsubmit="event.preventDefault();this.querySelector('.capture-note').textContent='Thanks — email delivery isn\'t wired up yet. For now, text 646-688-3442 and I\'ll send both.';">
+      <input type="text" name="name" placeholder="First name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <button type="submit" class="btn">Send me both</button>
+      <div class="capture-note">You'll get the two guides and nothing else unless you ask.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ OUTBOUND (PCS OUT) ============ -->
+<style>
+  .outbound{background:var(--ink);color:var(--bone)}
+  .outbound .eyebrow{color:var(--brass-lite)}
+  .outbound .lead{color:#fff}
+  .outbound .intro{color:rgba(244,239,230,.72);max-width:56ch;margin-top:14px}
+  .outbound .paths{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:52px}
+  .outbound .card{background:#221f1b;border:1px solid rgba(244,239,230,.14);border-radius:3px;padding:38px 32px}
+  .outbound .card h3{color:#fff;font-size:1.5rem;margin:0 0 12px}
+  .outbound .card p{color:rgba(244,239,230,.72);font-size:15px;margin-bottom:22px}
+  .outbound .card .fee{font-family:var(--ff-sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-lite);margin-bottom:18px;display:block}
+  @media(max-width:760px){.outbound .paths{grid-template-columns:1fr}}
+</style>
+<section class="outbound">
+  <div class="wrap">
+    <div class="eyebrow reveal">Leaving, not arriving?</div>
+    <h2 class="lead reveal">PCS'ing <em>out</em> of San Antonio?</h2>
+    <p class="intro reveal">I've got you on both ends of the move — the agent at your next base, and the house you're leaving behind.</p>
+    <div class="paths reveal">
+      <div class="card">
+        <span class="fee">At your next duty station</span>
+        <h3>I'll hand you to someone I trust</h3>
+        <p>Tell me where you're headed. I match you with a vetted, military-experienced agent at that base, make the introduction personally, and stay in your corner through closing. No cost to you.</p>
+        <a class="btn" href="#out">Get matched</a>
+      </div>
+      <div class="card">
+        <span class="fee">The home you're keeping</span>
+        <h3>Rent it out without the 2 a.m. calls</h3>
+        <p>Keeping the San Antonio house as a rental? I place a screened tenant, handle rent, maintenance, and inspections, and send you a statement every month — run by another Airman who knows deployments and orders.</p>
+        <a class="btn ghost on-dark" href="#out">Talk property management</a>
+      </div>
+    </div>
+    <form class="capture" id="out" onsubmit="event.preventDefault();this.querySelector('.capture-note').textContent='Got it — outbound intake isn\'t wired to email yet. Text or call 646-688-3442 with your destination base and timeline and I\'ll take it from there.';">
+      <input type="text" name="name" placeholder="First name" required />
+      <input type="text" name="dest" placeholder="Destination base" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <button type="submit" class="btn">Start my outbound move</button>
+      <div class="capture-note" style="color:rgba(244,239,230,.6)">Referral or property management — I'll point you the right way.</div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2>Your orders have a date. Let's build the plan around it.</h2>
+    <div class="row">
+      <a class="btn" href="https://agent.reliverealty.com/shakur">Book a relocation call</a>
+      <a class="btn ghost on-dark" href="sms:+16466883442">Text 646-688-3442</a>
+    </div>
+    <div class="direct">Or email <a href="mailto:sremy@reliverealty.com">sremy@reliverealty.com</a></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER / COMPLIANCE ============ -->
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <div>
+        <strong>Relive Realty</strong><br />
+        Shakur X. Remy, Real Estate Agent<br />
+        Texas License #844622-SA<br />
+        646-688-3442 · <a href="mailto:sremy@reliverealty.com">sremy@reliverealty.com</a>
+      </div>
+      <div>
+        <strong>Required disclosures</strong><br />
+        <a href="./IABS_Relive_Realty.pdf" target="_blank" rel="noopener">Information About Brokerage Services (IABS)</a><br />
+        <a href="./TREC_Consumer_Protection_Notice.pdf" target="_blank" rel="noopener">TREC Consumer Protection Notice</a><br />
+        <span class="eho" aria-label="Equal Housing Opportunity">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 10v11h18V10zM9 21v-6h6v6"/></svg>
+          Equal Housing Opportunity
+        </span>
+      </div>
+    </div>
+    <p class="legal">
+      Shakur Remy is a licensed Texas real estate agent (License #844622-SA) affiliated with Relive Realty. This site is real estate advertising and is not a solicitation to buyers or sellers currently under a representation agreement with another broker. Information is believed accurate but is not guaranteed and should be independently verified. Nothing here is legal, tax, lending, or financial advice. Not affiliated with, endorsed by, or sponsored by the U.S. Department of Defense, the Department of Veterans Affairs, the U.S. Air Force, or Joint Base San Antonio; "PCS," "JBSA," and base names are used descriptively only. VA loan guidance is general and subject to VA and lender eligibility requirements.
+      &copy; <span id="yr"></span> Shakur Remy · Relive Realty.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear();
+
+  /* ---------- scroll-driven hero (vault pattern: tall driver + sticky inner + progress p) ---------- */
+  var driver=document.getElementById('hero-driver');
+  var hero=document.getElementById('hero');
+  var states=[].slice.call(document.querySelectorAll('.hero-state'));
+  var dots=[].slice.call(document.querySelectorAll('#chapter-dots .cdot'));
+  var indicator=document.getElementById('scroll-indicator');
+  var chapters=[0,0.18,0.36,0.54,0.72,0.9];
+  var current=0;
+
+  function setChapter(i){
+    if(i===current) return;
+    current=i;
+    states.forEach(function(s,idx){ s.classList.toggle('is-active',idx===i); });
+    dots.forEach(function(d,idx){ d.classList.toggle('active',idx===i); });
+  }
+
+  /* ---------- canvas: topographic field + a waypoint tracing the move ---------- */
+  var cv=document.getElementById('hero-canvas'), ctx=cv.getContext('2d');
+  var W,H,DPR;
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=cv.clientWidth; H=cv.clientHeight;
+    cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  resize(); window.addEventListener('resize',resize,{passive:true});
+
+  // a gentle bezier "route" across the screen
+  function routePoint(t){
+    var x0=W*0.12,y0=H*0.80, x1=W*0.35,y1=H*0.22, x2=W*0.68,y2=H*0.86, x3=W*0.9,y3=H*0.3;
+    var u=1-t;
+    var x=u*u*u*x0+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x3;
+    var y=u*u*u*y0+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y3;
+    return {x:x,y:y};
+  }
+
+  var p=0, pTarget=0, raf=null;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // background wash
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#171512'); g.addColorStop(1,'#0f0d0b');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    var rg=ctx.createRadialGradient(W*0.5,H*0.4,0,W*0.5,H*0.4,Math.max(W,H)*0.6);
+    rg.addColorStop(0,'rgba(154,123,63,0.13)'); rg.addColorStop(1,'rgba(154,123,63,0)');
+    ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+
+    // topographic contour lines, drifting with p
+    var lines=given(); function given(){return window.innerWidth<640?9:16;}
+    for(var i=0;i<lines;i++){
+      var yBase=(i/(lines-1))*H;
+      ctx.beginPath();
+      for(var x=0;x<=W;x+=14){
+        var amp=18+ i*2;
+        var y=yBase
+          + Math.sin((x*0.006)+(i*0.7)+(p*6)) * amp
+          + Math.sin((x*0.013)-(p*4)+(i*0.3)) * (amp*0.4);
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      var a=0.10+0.09*Math.sin(i*0.6+p*3);
+      ctx.strokeStyle='rgba(200,167,101,'+a.toFixed(3)+')';
+      ctx.lineWidth=1;
+      ctx.stroke();
+    }
+
+    // the route, drawn up to progress p
+    ctx.beginPath();
+    for(var t=0;t<=p+0.0001;t+=0.01){
+      var pt=routePoint(Math.min(t,1));
+      t===0?ctx.moveTo(pt.x,pt.y):ctx.lineTo(pt.x,pt.y);
+    }
+    ctx.strokeStyle='rgba(200,167,101,0.55)';
+    ctx.lineWidth=1.6; ctx.setLineDash([2,6]); ctx.stroke(); ctx.setLineDash([]);
+
+    // waypoint marker
+    var wp=routePoint(p);
+    ctx.beginPath(); ctx.arc(wp.x,wp.y,4.5,0,7); ctx.fillStyle='#e8cf94'; ctx.fill();
+    ctx.beginPath(); ctx.arc(wp.x,wp.y,12+6*Math.sin(p*20),0,7);
+    ctx.strokeStyle='rgba(232,207,148,0.35)'; ctx.lineWidth=1; ctx.stroke();
+
+    // start + end pins
+    var s=routePoint(0), e=routePoint(1);
+    [[s,'Orders'],[e,'Keys']].forEach(function(pair){
+      var pt=pair[0];
+      ctx.beginPath(); ctx.arc(pt.x,pt.y,3,0,7); ctx.fillStyle='rgba(244,239,230,0.5)'; ctx.fill();
+      ctx.font='10px Inter, sans-serif'; ctx.fillStyle='rgba(244,239,230,0.4)';
+      ctx.fillText(pair[1], pt.x+10, pt.y+3);
+    });
+  }
+
+  function tick(){
+    p += (pTarget-p)*0.08;
+    draw();
+    if(Math.abs(pTarget-p)>0.0005){ raf=requestAnimationFrame(tick); }
+    else{ raf=null; }
+  }
+
+  function onScroll(){
+    var rect=driver.getBoundingClientRect();
+    var driverTop=rect.top+window.scrollY;
+    var maxScroll=driver.offsetHeight-window.innerHeight;
+    var prog=Math.max(0,Math.min(1,(window.scrollY-driverTop)/maxScroll));
+    pTarget=prog;
+    if(!raf) raf=requestAnimationFrame(tick);
+
+    // chapter selection
+    var ci=0;
+    for(var i=0;i<chapters.length;i++){ if(prog>=chapters[i]-0.02) ci=i; }
+    setChapter(ci);
+
+    if(indicator) indicator.style.opacity = prog>0.04 ? '0' : '1';
+    document.body.classList.toggle('past-hero', prog>=0.999);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll(); draw();
+
+  // dot nav
+  dots.forEach(function(d){
+    d.addEventListener('click',function(){
+      var ch=+d.getAttribute('data-ch');
+      var rect=driver.getBoundingClientRect();
+      var driverTop=rect.top+window.scrollY;
+      var maxScroll=driver.offsetHeight-window.innerHeight;
+      window.scrollTo({top:driverTop+chapters[ch]*maxScroll+2,behavior:'smooth'});
+    });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
