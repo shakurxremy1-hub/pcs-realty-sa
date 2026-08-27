@@ -343,9 +343,10 @@
       <div class="guide"><h3>The VA Loan Guide</h3><p>How the VA loan actually works for a PCS purchase — entitlement, the funding fee, appraisal timelines, and the mistakes that blow up a closing.</p><a class="btn ghost" href="#get">Get the guide</a></div>
       <div class="guide"><h3>The PCS Move Planner</h3><p>A week-by-week checklist from the day orders drop to the day you get keys — house-hunting leave, HHG shipment, and every real-estate decision in order.</p><a class="btn ghost" href="#get">Get the planner</a></div>
     </div>
-    <form class="capture" id="get" onsubmit="event.preventDefault();this.querySelector('.capture-note').textContent='Thanks — email delivery isn\'t wired up yet. For now, text 646-688-3442 and I\'ll send both.';">
+    <form class="capture" id="get" data-lead="PCS guides request">
       <input type="text" name="name" placeholder="First name" required />
       <input type="email" name="email" placeholder="Email" required />
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
       <button type="submit" class="btn">Send me both</button>
       <div class="capture-note">You'll get the two guides and nothing else unless you ask.</div>
     </form>
@@ -384,10 +385,11 @@
         <a class="btn ghost on-dark" href="#out">Talk property management</a>
       </div>
     </div>
-    <form class="capture" id="out" onsubmit="event.preventDefault();this.querySelector('.capture-note').textContent='Got it — outbound intake isn\'t wired to email yet. Text or call 646-688-3442 with your destination base and timeline and I\'ll take it from there.';">
+    <form class="capture" id="out" data-lead="Outbound PCS lead">
       <input type="text" name="name" placeholder="First name" required />
       <input type="text" name="dest" placeholder="Destination base" required />
       <input type="email" name="email" placeholder="Email" required />
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
       <button type="submit" class="btn">Start my outbound move</button>
       <div class="capture-note" style="color:rgba(244,239,230,.6)">Referral or property management — I'll point you the right way.</div>
     </form>
@@ -568,6 +570,51 @@
     entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
   },{threshold:0.15});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+<script>
+/* ---------- lead forms → email via FormSubmit (no backend) ---------- */
+(function(){
+  var ENDPOINT='https://formsubmit.co/ajax/sremy@reliverealty.com';
+  document.querySelectorAll('form.capture').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var note=form.querySelector('.capture-note');
+      var btn=form.querySelector('button[type=submit]');
+      var honey=form.querySelector('[name="_honey"]');
+      if(honey && honey.value){ return; } // bot
+      var label=form.getAttribute('data-lead')||'Website lead';
+      var payload={
+        _subject:'['+label+'] pcs-realty-sa',
+        _template:'table',
+        source_form:label,
+        page:location.href
+      };
+      new FormData(form).forEach(function(v,k){ if(k!=='_honey') payload[k]=v; });
+      var orig=btn.textContent;
+      btn.disabled=true; btn.textContent='Sending…';
+      fetch(ENDPOINT,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload)
+      })
+      .then(function(r){ return r.json().catch(function(){return {};}); })
+      .then(function(res){
+        if(res && (res.success===true || res.success==='true')){
+          form.querySelectorAll('input,button').forEach(function(el){ el.style.display='none'; });
+          note.style.display='block';
+          note.textContent="Got it — I'll be in touch shortly. Anything urgent, text 646-688-3442.";
+        } else {
+          throw new Error('formsubmit');
+        }
+      })
+      .catch(function(){
+        btn.disabled=false; btn.textContent=orig;
+        note.textContent="That didn't send — text or email me directly: 646-688-3442 · sremy@reliverealty.com";
+      });
+    });
+  });
 })();
 </script>
 </body>
